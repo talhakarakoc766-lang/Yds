@@ -5,6 +5,12 @@
 <title>YDS • Kelime Atölyesi</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6f0;color:#163a35;font:16px system-ui,sans-serif}main{width:min(94%,680px);margin:auto;padding:20px 0 48px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:750;font-size:19px}b.logo{background:#164c40;color:#dcfa88;padding:7px;border-radius:10px;display:inline-block;transform:rotate(-5deg);margin-right:6px}small,summary{font-size:14px;color:#506963}nav{background:#e5ebe3;padding:4px;border-radius:15px;margin:22px 0}button,input{font:inherit;color:inherit;border:0;border-radius:12px;padding:12px;background:white}button,summary{cursor:pointer;font-weight:600}nav button{flex:1;background:none;font-size:14px;padding:10px 2px}nav .on{background:white;box-shadow:0 2px 5px #143b3020}article{background:white;border:1px solid #dee6dc;border-radius:24px;padding:clamp(15px,4vw,30px);box-shadow:0 8px 25px #143b3008}progress{appearance:none;width:100%;height:7px;margin:12px 0 20px;border:0}progress::-webkit-progress-bar{background:#edf0e9;border-radius:8px}progress::-webkit-progress-value{background:#218361;border-radius:8px}.hero{background:#e6f3e9;border-radius:17px;padding:20px;min-height:145px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}h1{font-size:clamp(30px,7vw,44px);letter-spacing:-1px;margin:4px 0 8px}.hero button{padding:7px 12px;font-size:14px}.pic{font-size:38px;letter-spacing:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{border:1.5px solid #dae3dc;display:flex;align-items:center;text-align:left;gap:10px;padding:13px;font-size:15px}.grid span{background:#eff3ed;border-radius:8px;padding:6px 10px}.grid .yes{background:#ddf6dd;border-color:#299664}.grid .no{background:#ffebe7;border-color:#cd5948}button:disabled{opacity:1;cursor:default}p{line-height:1.5}.go{background:#164c40;color:white;width:100%;margin-top:12px;padding:15px}input{width:100%;border:1px solid #dae3dc}details{padding:15px 2px;border-bottom:1px solid #dae3dc}summary{font-size:16px}footer{text-align:center;margin-top:18px}mark{background:#e7f5ae;color:inherit}#feedback{scroll-margin-bottom:18px} @media(max-width:510px){.grid{grid-template-columns:1fr;gap:7px}.grid button{padding:9px}header{font-size:16px}main{padding-top:12px}nav{margin:15px 0}.hero{padding:12px;min-height:125px}}
+figure{margin:10px auto 0;width:100%;max-width:380px;background:#fffaf0;padding:6px 6px 12px;border-radius:14px;text-align:center}figure svg{display:block;width:100%}figcaption{font-size:14px;line-height:1.4;padding:0 7px} .hero{width:100%}.grid button.yes span{background:#176448;color:white}.grid button.no span{background:#ad3824;color:white}.confetti{position:fixed;z-index:4;pointer-events:none;width:7px;height:11px;border-radius:2px}
+@media(prefers-reduced-motion:no-preference){
+.yes{animation:pop .55s ease-out}.no{animation:shake .4s ease-in-out}figure,#feedback:not(:empty){animation:show .28s ease-out}
+@keyframes pop{40%{transform:scale(1.025);box-shadow:0 0 0 5px #43b38044}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes show{from{opacity:0;transform:translateY(7px)}}}
 </style>
 <main>
 <header><div><b class="logo">YDS</b> Kelime Atölyesi</div><small id="score"></small></header>
@@ -13,60 +19,156 @@
 <footer><small id="status"></small></footer>
 </main>
 <script>
+// All diagrams share a 320 × 130 drawing surface.
+function illustration(word){
+ const ink='#214747',red='#e66342',green='#208768',blue='#4c9ed1',gold='#ffbf46',white='#fff'
+ const path=(d,c=ink,w=3,f='none')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+f+'"/>'
+ const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const rect=(x,y,w,h,c,r=4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+ const label=(x,y,t,c=ink,s=14)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+s+'" font-weight="700" fill="'+c+'">'+t+'</text>'
+ const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ const at=(x,y,body,s=1,rot=0)=>'<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+s+')">'+body+'</g>'
+ const arrow=(x=160,y=64)=>at(x,y,path('M-16 0H16M8 -8L16 0 8 8',ink,4))
+ const sun=(x,y)=>at(x,y,circle(0,0,13,gold)+many(8,i=>at(0,0,path('M0 -19V-23',gold,3),1,i*45)))
+ const tree=(x,y,s=1)=>at(x,y,rect(-5,-50,10,50,'#935f42')+circle(-14,-48,20,green)+circle(12,-50,21,green)+circle(0,-65,21,'#46ac75')+path('M0 -20V-59M0 -34L-13 -46M0 -44L11 -54','#174e42',3),s)
+ const land=rect(10,97,300,7,'#b6d8ac')
+ const rain=(x,y)=>at(x,y,many(5,i=>path('M'+(i*13-22)+' 9l-5 14',blue))+rect(-33,-9,66,18,'#67899c',9)+circle(0,-10,16,'#67899c'))
+ const house=(x,y,s=1)=>at(x,y,rect(-34,-49,68,49,'#f5cc87')+rect(-9,-30,18,30,ink)+path('M-42 -48L0 -80 42 -48Z',red,3,red)+rect(-27,-35,12,14,white),s)
+ const person=(x,y,c=green,s=1)=>at(x,y,path('M-9 0L0 -22 9 0M-13 -20L0 -36 13 -20',ink,5)+rect(-7,-41,14,24,c)+circle(0,-50,9,'#bf7045')+path('M-8 -53Q-4 -64 8 -55',ink,5),s)
+ const cup=(x,h)=>at(x,99,rect(-28,-66,56,66,'#d8edea')+rect(-27,-h,54,h,blue,1)+path('M-29 -68V0H29V-68'))
+ const plant=(x,y,s=1)=>at(x,y,path('M0 0V-40',green)+path('M0 -10Q-22 -10 -20 -29Q0 -30 0 -10M0 -25Q0 -48 20 -44Q21 -25 0 -25',green,2,'#76b967')+rect(-19,-3,38,6,'#a97853'),s)
+ const check=(x,y)=>at(x,y,circle(0,0,14,green)+path('M-7 0L-2 6 8 -6',white))
+ const block=(x,y,c=red)=>rect(x-15,y-18,30,17,c,2)
+ const series=(heights,c=green)=>path('M30 100H290')+heights.map((h,i)=>rect(36+i*250/heights.length,99-h,220/heights.length,h,c)).join('')
+ const target=(x,y)=>circle(x,y,39,red)+circle(x,y,28,white)+circle(x,y,17,red)+circle(x,y,6,white)
+ const coin=(x,y)=>circle(x,y,13,gold)+label(x,y+5,'₺')
+ const grid=(n,c)=>many(30,i=>circle(43+i%10*26,34+Math.floor(i/10)*30,9,n.includes(i)?c:'#d8e3df'))
+ const clock=x=>at(x,59,circle(0,0,37,ink)+circle(0,0,33,white)+path('M0 -26V0L21 13',red,4)+circle(0,0,4,ink))
+ const lens=path('M196 86L229 114',ink,11)+circle(167,60,42,ink)+circle(167,60,37,'#ddf3fa')
+ const flag=(x,y)=>at(x,y,path('M0 0V-41')+path('M1 -40H26L18 -31 26 -22H1Z',red,1,red))
+ const ball=(x,y)=>circle(x,y,10,red)+circle(x-3,y-4,3,'#ffbb94')
+ const scenes={
+mitigate:()=>land+sun(45,32)+person(88,97,red,.82)+path('M72 52l-3 6M103 55l3 6',blue)+arrow()+sun(204,29)+rect(208,92,85,7,'#699d85')+tree(258,97)+person(231,97,green,.78)+label(79,121,'38 °C',red)+label(246,121,'29 °C',green),
+enhance:()=>land+tree(80,97,.45)+arrow()+tree(238,97,1)+many(3,i=>at(200+i*39,24+i%2*20,path('M0 -5V5M-5 0H5',gold))),
+deteriorate:()=>land+house(77,97)+arrow()+house(244,97)+path('M208 51L232 37 240 49 249 32 279 51',ink,5)+path('M255 50l8 12 -7 10 12 17')+block(290,98),
+prevent:()=>rain(157,31)+person(158,116,green,.8)+path('M104 65Q158 17 212 65Z',red,2,red)+path('M148 65V99Q148 107 140 101')+many(2,i=>path('M'+(90+i*135)+' 64l-5 19',blue)),
+reveal:()=>rect(22,22,110,86,ink)+path('M40 45Q77 10 88 46Q91 61 68 65V77M68 89v1',white,6)+arrow()+house(246,101,.9)+path('M189 22H216L189 90ZM301 22H274L301 90Z',red,3,red),
+assess:()=>rect(66,13,157,105,'#bdded4')+rect(76,21,137,88,white)+many(3,i=>path('M94 '+(40+i*26)+'h61',ink,4)+check(185,39+i*26))+label(259,72,'3/3',green,22),
+allocate:()=>many(6,i=>coin(50+i%3*28,49+Math.floor(i/3)*30))+path('M133 63H165V31H196M165 63V96H196')+many(3,i=>coin(213+i*29,31))+many(3,i=>coin(213+i*29,96)),
+undermine:()=>many(3,i=>block(126+i*33,91,ink))+many(4,i=>block(110+i*33,72))+many(4,i=>block(110+i*33,53))+path('M74 112L117 78','#995f42',7)+path('M96 69Q120 72 125 97',ink,6)+path('M140 37l15 13 -8 14 11 18',white,4)+at(225,92,block(0,0),1,25),
+sustain:()=>many(3,i=>at(59+101*i,0,plant(0,94,1.3)+label(0,119,(i+1)+'. yıl')))+path('M26 16H294',green,4),
+imply:()=>house(94,104,.8)+path('M101 74H109V103H101Z',gold,1,gold)+path('M78 46Q51 34 73 24Q82 19 73 11','#91a6aa',6)+arrow()+person(225,106)+label(252,51,'?',green,32),
+obtain:()=>person(73,105)+arrow()+person(223,105)+rect(233,45,49,39,'#ffdb91')+path('M242 54h29M242 62h22')+check(272,81),
+hinder:()=>land+person(82,97)+arrow(120,69)+many(4,i=>block(164,97-i*19))+flag(260,97),
+emerge:()=>land+many(3,i=>plant(60+i*97,96,[.18,.65,1.6][i])),
+exceed:()=>series([26,41,51,83])+path('M24 40H295',red,3)+label(70,32,'Sınır',red),
+retain:()=>rain(71,30)+cup(71,28)+arrow()+sun(293,27)+cup(239,28)+label(71,120,'08.00')+label(239,120,'18.00'),
+distinguish:()=>many(5,i=>circle(54+53*i,65,19,green))+path('M160 40L135 85H185Z','#fffaf0',6,gold)+path('M130 31H119V99H130M190 31H201V99H190',ink),
+adapt:()=>land+person(81,97,red)+sun(41,31)+arrow()+rain(278,29)+person(234,97,blue)+path('M222 48Q232 20 246 48Z',blue,4,blue)+path('M220 58h28',gold,6),
+decline:()=>series([80,65,52,38,24,10],blue),
+attribute:()=>rain(61,40)+arrow()+house(241,98,.8)+rect(184,77,120,25,blue)+label(61,109,'Neden?')+label(242,120,'Sonuç'),
+exacerbate:()=>plant(73,96,.8)+sun(37,28)+arrow()+sun(236,36)+path('M208 99H284M241 99Q237 63 260 85L265 95','#966439',5)+path('M219 99l8 8 -6 8M254 99l-4 9 7 7','#966439',2),
+evidence:()=>lens+many(3,i=>at(152+i*14,78-i*17,rect(-5,-12,11,15,'#895f40')+rect(-5,6,11,5,'#895f40'),.8,27)),
+shortage:()=>many(5,i=>person(35+i*36,98,green,.75))+cup(252,9)+label(249,119,'1 bardak'),
+consequence:()=>tree(50,99,.86)+arrow(106)+rect(148,75,19,24,'#936a46')+arrow(200)+path('M225 52L298 95H225Z','#b67d4c',3,'#cf9d68')+rain(257,29)+path('M236 63L281 89',blue,5),
+incentive:()=>land+person(60,97)+arrow(121)+arrow(177)+flag(244,98)+coin(271,35),
+exposure:()=>sun(89,29)+many(4,i=>path('M'+(111+i*11)+' 31l48 37',gold,4))+person(192,104,red)+label(96,111,'5 saat'),
+outbreak:()=>many(3,j=>many(6,i=>circle(34+j*106+i%3*20,40+Math.floor(i/3)*22,9,i<[1,3,6][j]?red:'#abd7c8'))+label(55+j*106,102,(j+1)+'. gün'))+arrow(108,51)+arrow(214,51),
+approach:()=>path('M38 95Q138 95 138 47T270 47',green,5)+path('M38 95H270V47','#d9a350',4)+circle(38,95,9,ink)+flag(270,47),
+demand:()=>house(245,102)+many(6,i=>person(30+i*28,102,i%2?blue:green,.72))+many(6,i=>path('M'+(39+i*28)+' 80v-30',ink,3)),
+impact:()=>ball(158,28)+many(4,i=>at(158,85,'<ellipse rx="'+(19+i*32)+'" ry="'+(5+i*7)+'" stroke="'+blue+'" stroke-width="3" fill="none"/>'))+path('M154 74L140 54M160 72L171 50',blue,4),
+constraint:()=>clock(75)+path('M128 99H270M197 22V109',red,5)+person(166,97)+flag(266,99)+label(72,117,'10 dk'),
+scarce:()=>land+plant(68,96,.6)+plant(267,96,.5)+sun(166,35)+path('M117 100l13 9 -6 9M200 99l-6 12 9 6','#906c50'),
+abundant:()=>land+many(11,i=>plant(25+i*27,95,1+i%3*.32)),
+substantial:()=>series([15,78])+label(88,73,'1 milyon')+label(216,65,'6 milyon',white),
+inevitable:()=>many(3,i=>at(63+i*96,63,path('M-24 -38H24L-23 38H23Z',ink,3,'#e1f1ef')+path('M-19 -33H19L0 0Z',gold,0,gold).replace('M-19 -33H19','M-'+[19,10,0][i]+' -'+[33,17,0][i]+'H'+[19,10,0][i])+path('M-20 34H20L0 '+[34,17,2][i]+'Z',gold,0,gold))),
+feasible:()=>rect(11,73,82,42,green)+rect(227,73,82,42,green)+path('M77 69H243','#956a47',9)+person(113,65,green,.83)+check(260,39)+label(160,100,'4 m')+label(171,49,'5 m'),
+vulnerable:()=>rain(160,32)+plant(160,111,.65)+path('M122 56l-7 16M186 58l-9 20M161 63l-6 12',blue,5)+tree(53,112)+tree(262,112),
+widespread:()=>grid([0,2,3,5,6,7,9,10,11,13,14,16,18,19,20,22,23,24,25,27,28,29],green),
+reliable:()=>many(3,i=>clock(60+i*100)+check(83+i*100,89)),
+adverse:()=>rain(91,30)+rain(222,30)+many(5,i=>at(62+i*51,102,plant(0,0,.88),1,48))+path('M19 55h98M133 65h103M191 53h98','#6699ac',4),
+crucial:()=>path('M34 70H282',ink,5)+circle(35,70,11,ink)+circle(282,70,11,green)+rect(126,49,68,43,'#fffaf0')+path('M130 52V88H190V52Z',gold,2,gold)+label(160,77,'?',ink,22)+path('M160 16V38M152 30L160 38 168 30'),
+gradually:()=>series([10,20,30,40,50,60,70,80])+label(160,120,'1     2     3     4     5     6     7     8'),
+primarily:()=>rect(25,40,270,49,blue)+rect(25,40,211,49,green)+label(132,71,'%78',white,20)+label(265,70,'%22',ink),
+rarely:()=>grid([16],red)+label(160,122,'30 gün'),
+considerably:()=>cup(77,62)+arrow()+cup(245,8)+label(77,119,'900 ml')+label(245,119,'100 ml'),
+simultaneously:()=>clock(84)+clock(236)+label(84,117,'Ankara')+label(236,117,'İzmir')+label(160,67,'=',green,25),
+previously:()=>land+tree(57,97,.8)+tree(97,97,.95)+arrow()+house(241,97)+label(78,121,'1980',green)+label(241,121,'Bugün'),
+merely:()=>rect(38,24,245,82,'#f3e7d1')+coin(160,65)+label(160,121,'Cebimdeki tüm para'),
+approximately:()=>path('M35 84H285')+many(11,i=>path('M'+(35+i*25)+' 84v-12'))+label(35,106,'90')+label(160,106,'100')+label(285,106,'110')+path('M148 28V62M140 54L148 62 156 54',red,4)+label(148,21,'99',red),
+deliberately:()=>target(235,66)+path('M67 66H235L220 57M235 66L220 75',ink,4)+path('M94 66L78 51M94 66L78 81M81 66L65 51M81 66L65 81',green,5),
+eventually:()=>path('M36 99H92Q145 99 105 69T117 28H177Q207 28 183 61T205 102H274',green,6)+circle(36,99,9,ink)+flag(274,102)+person(241,96,green,.72)
+ }
+ return '<svg viewBox="0 0 320 130" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">'+scenes[word]()+'</svg>'
+}
+function clue(x){return '<figure>'+illustration(x.w)+'<figcaption>'+x.p+'</figcaption></figure>'}
+function celebrate(button){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const r=button.getBoundingClientRect()
+ for(let i=0;i<22;i++){
+  const bit=document.createElement('i')
+  bit.className='confetti'
+  bit.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+12)+'px;background:'+['#19986c','#ffbb32','#e46743','#5987df'][i%4]
+  document.body.append(bit)
+  const dx=(Math.random()-.5)*260
+  const animation=bit.animate([{transform:'translate(0,0)'},{transform:'translate('+dx*.7+'px,-'+(50+Math.random()*75)+'px) rotate(180deg)',offset:.45},{transform:'translate('+dx+'px,45px) rotate(430deg)',opacity:0}],{duration:650+Math.random()*260,easing:'ease-out'})
+  animation.onfinish=()=>bit.remove()
+ }
+}
 const data=`Fiil
-mitigate|hafifletmek|☀️ ➜ 🌳 😌|Urban trees can mitigate the effects of extreme heat.|Şehirlerdeki ağaçlar aşırı sıcakların etkilerini hafifletebilir.
-enhance|geliştirmek|📷 ➜ ✨🏞️|Better lighting can enhance image quality.|Daha iyi aydınlatma görüntü kalitesini artırabilir.
-deteriorate|kötüleşmek|🏠 ➜ 🏚️|Road conditions deteriorate rapidly in winter.|Yol koşulları kışın hızla kötüleşir.
-prevent|önlemek|🛡️ 🦠|Simple measures can prevent infections.|Basit önlemler enfeksiyonları önleyebilir.
-reveal|ortaya çıkarmak|🔦 🗺️|Satellite images reveal changes in land use.|Uydu görüntüleri arazi kullanımındaki değişimleri ortaya çıkarır.
-assess|değerlendirmek|📋 ⚖️|Experts assess the risks before each trial.|Uzmanlar her denemeden önce riskleri değerlendirir.
-allocate|tahsis etmek|💰 ↗️ 🏫|Governments allocate funds to education.|Hükûmetler eğitime kaynak ayırır.
-undermine|zayıflatmak|⛏️ 🧱 📉|False claims undermine public trust.|Asılsız iddialar halkın güvenini zedeler.
-sustain|sürdürmek|🔋 🔄 💡|Few economies can sustain such rapid growth.|Çok az ekonomi böylesine hızlı bir büyümeyi sürdürebilir.
-imply|ima etmek|💬 👀|The findings imply a link between sleep and memory.|Bulgular uyku ile hafıza arasında bir bağlantı olduğuna işaret ediyor.
-obtain|elde etmek|🤲 📜|Researchers must obtain written consent.|Araştırmacılar yazılı onay almalıdır.
-hinder|engellemek|🚧 🏃|High costs hinder access to education.|Yüksek maliyetler eğitime erişimi zorlaştırır.
-emerge|belirmek|🌱 ↑|New challenges emerge as cities grow.|Şehirler büyüdükçe yeni zorluklar ortaya çıkar.
-exceed|aşmak|🌡️ ⬆️ 🔴|Temperatures may exceed forty degrees.|Sıcaklıklar kırk dereceyi aşabilir.
-retain|korumak|🧽 💧|Clay soils retain water well.|Killi topraklar suyu iyi tutar.
-distinguish|ayırt etmek|🍏 🔍 🍐|Infants can distinguish different sounds.|Bebekler farklı sesleri ayırt edebilir.
-adapt|uyum sağlamak|🦎 🟢|Species adapt to changing conditions.|Türler değişen koşullara uyum sağlar.
-decline|azalmak|📉|Birth rates tend to decline as incomes rise.|Gelirler arttıkça doğum oranları düşme eğilimi gösterir.
-attribute|bir nedene bağlamak|🌧️ ➜ 🌊|Experts attribute the floods to heavy rainfall.|Uzmanlar selleri şiddetli yağışlara bağlıyor.
-exacerbate|şiddetlendirmek|🔥 ➕ ⛽|Strong winds exacerbate the problem.|Kuvvetli rüzgârlar sorunu ağırlaştırır.
+mitigate|hafifletmek|Güneşten gölgeye geçince hissedilen sıcaklık nasıl değişiyor?|Urban trees can mitigate the effects of extreme heat.|Şehirlerdeki ağaçlar aşırı sıcakların etkilerini hafifletebilir.
+enhance|geliştirmek|Bakım sonrası ağacın boyuna ve yapraklarına dikkat et.|Better lighting can enhance image quality.|Daha iyi aydınlatma görüntü kalitesini artırabilir.
+deteriorate|kötüleşmek|Yıllar geçtikçe çatının ve duvarın başına ne geldi?|Road conditions deteriorate rapidly in winter.|Yol koşulları kışın hızla kötüleşir.
+prevent|önlemek|Şemsiye olmasaydı damlalar nereye düşerdi?|Simple measures can prevent infections.|Basit önlemler enfeksiyonları önleyebilir.
+reveal|ortaya çıkarmak|Perde açılınca arkasında ne göründü?|Satellite images reveal changes in land use.|Uydu görüntüleri arazi kullanımındaki değişimleri ortaya çıkarır.
+assess|değerlendirmek|Üç ölçütün her biri tek tek kontrol ediliyor.|Experts assess the risks before each trial.|Uzmanlar her denemeden önce riskleri değerlendirir.
+allocate|tahsis etmek|Altı lira iki ekibe nasıl paylaştırıldı?|Governments allocate funds to education.|Hükûmetler eğitime kaynak ayırır.
+undermine|zayıflatmak|Temeldeki tek bir darbe üst katları da etkiliyor.|False claims undermine public trust.|Asılsız iddialar halkın güvenini zedeler.
+sustain|sürdürmek|Üç yıl boyunca bitkinin canlı kalmasına dikkat et.|Few economies can sustain such rapid growth.|Çok az ekonomi böylesine hızlı bir büyümeyi sürdürebilir.
+imply|ima etmek|Bacadan çıkan duman, evde biri olduğunu düşündürüyor.|The findings imply a link between sleep and memory.|Bulgular uyku ile hafıza arasında bir bağlantı olduğuna işaret ediyor.
+obtain|elde etmek|Başvuran kişinin eline sonunda ne geçti?|Researchers must obtain written consent.|Araştırmacılar yazılı onay almalıdır.
+hinder|engellemek|Koşucunun hedefe giden yolunda ne duruyor?|High costs hinder access to education.|Yüksek maliyetler eğitime erişimi zorlaştırır.
+emerge|belirmek|Toprağın altındaki filiz ne zaman görünür oldu?|New challenges emerge as cities grow.|Şehirler büyüdükçe yeni zorluklar ortaya çıkar.
+exceed|aşmak|Son sütun kırmızı sınırın hangi tarafında?|Temperatures may exceed forty degrees.|Sıcaklıklar kırk dereceyi aşabilir.
+retain|korumak|Saatler geçtiği hâlde kaptaki su seviyesine bak.|Clay soils retain water well.|Killi topraklar suyu iyi tutar.
+distinguish|ayırt etmek|Yuvarlakların arasındaki farklı şekli bul.|Infants can distinguish different sounds.|Bebekler farklı sesleri ayırt edebilir.
+adapt|uyum sağlamak|Hava değişince kişinin ne giydiğine bak.|Species adapt to changing conditions.|Türler değişen koşullara uyum sağlar.
+decline|azalmak|Grafiği soldan sağa oku. Değerler hangi yönde?|Birth rates tend to decline as incomes rise.|Gelirler arttıkça doğum oranları düşme eğilimi gösterir.
+attribute|bir nedene bağlamak|Uzmanlar seli açıklarken hangi hava olayını gösteriyor?|Experts attribute the floods to heavy rainfall.|Uzmanlar selleri şiddetli yağışlara bağlıyor.
+exacerbate|şiddetlendirmek|Susuz kalan bitkiye bir de sıcak hava dalgası geliyor.|Strong winds exacerbate the problem.|Kuvvetli rüzgârlar sorunu ağırlaştırır.
 İsim
-evidence|kanıt|🔍 👣|There is little evidence to support this theory.|Bu teoriyi destekleyen çok az kanıt var.
-shortage|kıtlık|🚰 💧 🏜️|A water shortage threatens local farms.|Su kıtlığı bölgedeki çiftlikleri tehdit ediyor.
-consequence|sonuç|🌲🪓 ➜ 💥|Soil erosion is a consequence of deforestation.|Toprak erozyonu ormansızlaşmanın bir sonucudur.
-incentive|teşvik|🏆 🏃|Tax cuts provide an incentive to invest.|Vergi indirimleri yatırım yapmayı teşvik eder.
-exposure|maruz kalma|☀️ 🧍|Prolonged exposure to sunlight can damage the skin.|Uzun süre güneş ışığına maruz kalmak cilde zarar verebilir.
-outbreak|salgın|🦠 ↗️ 🏘️|The outbreak spread beyond the city.|Salgın şehir dışına yayıldı.
-approach|yaklaşım|🧭 🛤️|This approach reduces waste.|Bu yaklaşım atıkları azaltır.
-demand|talep|🛒 🙋🙋|The demand for housing continues to rise.|Konut talebi artmaya devam ediyor.
-impact|etki|💧 〰️|Tourism has a major impact on local incomes.|Turizmin yerel gelirler üzerinde büyük etkisi vardır.
-constraint|kısıt|⛓️ 🔒|Time is the main constraint on the project.|Projedeki temel kısıt zamandır.
+evidence|kanıt|Dedektif, iddiasını desteklemek için yerde ne buldu?|There is little evidence to support this theory.|Bu teoriyi destekleyen çok az kanıt var.
+shortage|kıtlık|Beş kişi tek bardak suyu paylaşmak zorunda.|A water shortage threatens local farms.|Su kıtlığı bölgedeki çiftlikleri tehdit ediyor.
+consequence|sonuç|Ağaçlar kesilince yağmur toprağı sürükledi.|Soil erosion is a consequence of deforestation.|Toprak erozyonu ormansızlaşmanın bir sonucudur.
+incentive|teşvik|Bitişteki ödül koşucunun neden yarışmak istediğini açıklıyor.|Tax cuts provide an incentive to invest.|Vergi indirimleri yatırım yapmayı teşvik eder.
+exposure|maruz kalma|Güneş ışınları saatlerce doğrudan cilde geliyor.|Prolonged exposure to sunlight can damage the skin.|Uzun süre güneş ışığına maruz kalmak cilde zarar verebilir.
+outbreak|salgın|Kırmızı noktalar yeni vakalar. İlk üç güne dikkat et.|The outbreak spread beyond the city.|Salgın şehir dışına yayıldı.
+approach|yaklaşım|Aynı hedefe varmak için iki farklı yol var.|This approach reduces waste.|Bu yaklaşım atıkları azaltır.
+demand|talep|Satılık tek bir ev için kaç kişi el kaldırıyor?|The demand for housing continues to rise.|Konut talebi artmaya devam ediyor.
+impact|etki|Suya düşen küçük bir topun oluşturduğu halkalara bak.|Tourism has a major impact on local incomes.|Turizmin yerel gelirler üzerinde büyük etkisi vardır.
+constraint|kısıt|Koşucunun önündeki tek engel süre sınırı.|Time is the main constraint on the project.|Projedeki temel kısıt zamandır.
 Sıfat
-scarce|kıt|🏜️ 💧|Fresh water is scarce on the island.|Adada tatlı su kıttır.
-abundant|bol|🌾 🌾 🌾|Solar energy is abundant in this region.|Bu bölgede güneş enerjisi boldur.
-substantial|kayda değer|📊 ⬆️⬆️|The plan requires substantial investment.|Plan önemli miktarda yatırım gerektiriyor.
-inevitable|kaçınılmaz|⏳ ➜ ⌛|Some degree of change is inevitable.|Bir ölçüde değişim kaçınılmazdır.
-feasible|uygulanabilir|📐 ✅|The proposal is technically feasible.|Öneri teknik açıdan uygulanabilir.
-vulnerable|savunmasız|🐣 🦅|Young birds are vulnerable to predators.|Yavru kuşlar yırtıcılara karşı savunmasızdır.
-widespread|yaygın|🌍 📡|The practice is widespread in rural areas.|Bu uygulama kırsal bölgelerde yaygındır.
-reliable|güvenilir|🕰️ ✅|Reliable data are essential for planning.|Planlama için güvenilir veriler şarttır.
-adverse|olumsuz|🌩️ 🌾|Adverse weather delayed the harvest.|Olumsuz hava koşulları hasadı geciktirdi.
-crucial|çok önemli|🔑 🔐|Timing is crucial for success.|Başarı için zamanlama kritik önem taşır.
+scarce|kıt|Bu geniş arazide sadece iki küçük bitki yetişiyor.|Fresh water is scarce on the island.|Adada tatlı su kıttır.
+abundant|bol|Tarlada yeni bir bitkiye yer bulmak zor.|Solar energy is abundant in this region.|Bu bölgede güneş enerjisi boldur.
+substantial|kayda değer|Yatırım bir milyondan altı milyona çıktı. Farkı düşün.|The plan requires substantial investment.|Plan önemli miktarda yatırım gerektiriyor.
+inevitable|kaçınılmaz|Kum akarken son tanenin de aşağı düşmesi durdurulabilir mi?|Some degree of change is inevitable.|Bir ölçüde değişim kaçınılmazdır.
+feasible|uygulanabilir|Beş metrelik tahta dört metrelik boşluğu geçebilir mi?|The proposal is technically feasible.|Öneri teknik açıdan uygulanabilir.
+vulnerable|savunmasız|İki büyük ağacın arasındaki küçük filizi fırtınadan ne koruyor?|Young birds are vulnerable to predators.|Yavru kuşlar yırtıcılara karşı savunmasızdır.
+widespread|yaygın|Yeşil noktalar bir bölgeyle mi sınırlı?|The practice is widespread in rural areas.|Bu uygulama kırsal bölgelerde yaygındır.
+reliable|güvenilir|Her kontrolde üç saat de aynı zamanı gösteriyor.|Reliable data are essential for planning.|Planlama için güvenilir veriler şarttır.
+adverse|olumsuz|Rüzgârın ve yağışın ekinleri nasıl etkilediğine bak.|Adverse weather delayed the harvest.|Olumsuz hava koşulları hasadı geciktirdi.
+crucial|çok önemli|Sarı parça çıkarılırsa iki uç arasındaki bağlantı kopar.|Timing is crucial for success.|Başarı için zamanlama kritik önem taşır.
 Zarf
-gradually|kademeli olarak|🪜 ↗️|Temperatures gradually increased.|Sıcaklıklar kademeli olarak arttı.
-primarily|esas olarak|🥇 🎯|The economy depends primarily on agriculture.|Ekonomi esas olarak tarıma dayanır.
-rarely|nadiren|📅 1️⃣|These animals rarely leave the forest.|Bu hayvanlar nadiren ormandan çıkar.
-considerably|büyük ölçüde|📈 🚀|Costs have fallen considerably.|Maliyetler büyük ölçüde düştü.
-simultaneously|eş zamanlı olarak|⏰ 🤝 ⏰|Both experiments began simultaneously.|Her iki deney aynı anda başladı.
-previously|daha önce|⏪ 📅|The area was previously covered by ice.|Bölge daha önce buzla kaplıydı.
-merely|yalnızca|☝️|This is merely a temporary solution.|Bu yalnızca geçici bir çözüm.
-approximately|yaklaşık olarak|🎯 ≈|The journey takes approximately two hours.|Yolculuk yaklaşık iki saat sürer.
-deliberately|kasıtlı olarak|🧠 🎯|The author deliberately avoids technical terms.|Yazar teknik terimlerden bilinçli olarak kaçınıyor.
-eventually|sonunda|🛤️ 🏁|The team eventually found a solution.|Ekip sonunda bir çözüm buldu.`;
+gradually|kademeli olarak|Her yeni sütun bir öncekinden küçük bir adım daha yüksek.|Temperatures gradually increased.|Sıcaklıklar kademeli olarak arttı.
+primarily|esas olarak|Toplamın en büyük payı hangi renkte?|The economy depends primarily on agriculture.|Ekonomi esas olarak tarıma dayanır.
+rarely|nadiren|Bir ay boyunca işaretlenen günleri say.|These animals rarely leave the forest.|Bu hayvanlar nadiren ormandan çıkar.
+considerably|büyük ölçüde|İki kap arasındaki su miktarı farkına dikkat et.|Costs have fallen considerably.|Maliyetler büyük ölçüde düştü.
+simultaneously|eş zamanlı olarak|İki şehirdeki etkinliğin başlangıç saatlerini karşılaştır.|Both experiments began simultaneously.|Her iki deney aynı anda başladı.
+previously|daha önce|Bugünkü evin yerinde eskiden ne vardı?|The area was previously covered by ice.|Bölge daha önce buzla kaplıydı.
+merely|yalnızca|Cebin tamamında tek bir madeni para var.|This is merely a temporary solution.|Bu yalnızca geçici bir çözüm.
+approximately|yaklaşık olarak|99 sayısını en yakın onluğa yuvarla.|The journey takes approximately two hours.|Yolculuk yaklaşık iki saat sürer.
+deliberately|kasıtlı olarak|Okçu şansına bırakmadı, önce hedefin merkezini seçti.|The author deliberately avoids technical terms.|Yazar teknik terimlerden bilinçli olarak kaçınıyor.
+eventually|sonunda|Uzun ve dolambaçlı yolun bittiği noktaya bak.|The team eventually found a solution.|Ekip sonunda bir çözüm buldu.`;
 const words=[],box=document.querySelector('article'),tabs=[...document.querySelectorAll('nav button')]
 let type,mode=0,state={},persistent=true
 for(const line of data.split('\n')){
@@ -96,7 +198,7 @@ function view(m){
   box.innerHTML='<input type="search" placeholder="İngilizce veya Türkçe ara" aria-label="Kelime ara"><section></section>'
   const input=box.querySelector('input')
   input.oninput=()=>{
-   box.querySelector('section').innerHTML=words.filter(x=>x.w.includes(input.value.trim().toLowerCase())||x.t.includes(input.value.trim().toLocaleLowerCase('tr'))).map(x=>`<details><summary><strong>${x.w}</strong> · ${x.t}</summary><p>${x.p} · ${x.type}</p><p lang="en">${x.en}</p>${x.tr}</details>`).join('')||'<p>Kelime bulunamadı.</p>'
+   box.querySelector('section').innerHTML=words.filter(x=>x.w.includes(input.value.trim().toLowerCase())||x.t.includes(input.value.trim().toLocaleLowerCase('tr'))).map(x=>`<details><summary><strong>${x.w}</strong> · ${x.t}</summary><p>${x.type}</p>${clue(x)}<p lang="en">${x.en}</p>${x.tr}</details>`).join('')||'<p>Kelime bulunamadı.</p>'
   }
   input.oninput()
   return
@@ -110,11 +212,11 @@ function view(m){
  const x=pool[0],choices=shuffle([x,...shuffle(words.filter(y=>y.type===x.type&&x!==y)).slice(0,3)])
  box.innerHTML=`<div class="row"><small>${m?'Tekrar':'Kelime '+(51-pool.length)+' / 50'}</small><small>${x.type}</small></div>
  <progress aria-label="Çalışılan kelime" max="50" value="${m?words.filter(y=>state[y.w]).length:50-pool.length}"></progress>
- <div class="hero"><h1 lang="en">${x.w}</h1><button>💡 Görsel ipucu</button></div>
+ <div class="hero"><h1 lang="en">${x.w}</h1><button>Çizimli ipucunu göster</button></div>
  <p><strong>Türkçe karşılığı hangisi?</strong></p>
  <div class="grid">${choices.map((y,i)=>`<button><span>${'ABCD'[i]}</span>${y.t}</button>`).join('')}</div><div id="feedback" aria-live="polite"></div>`
  const hint=box.querySelector('.hero button')
- hint.onclick=()=>{hint.outerHTML='<div class="pic">'+x.p+'</div>'}
+ hint.onclick=()=>{hint.outerHTML=clue(x)}
  const buttons=[...box.querySelectorAll('.grid button')]
  buttons.forEach((b,i)=>b.onclick=()=>{
   const ok=choices[i]===x
@@ -122,11 +224,12 @@ function view(m){
   save();stats()
   buttons.forEach(el=>el.disabled=true)
   buttons[choices.indexOf(x)].className='yes'
-  if(!ok)b.className='no'
+  if(!ok)b.className="no"
   const f=box.querySelector('#feedback')
-  f.innerHTML=`<p><strong>${ok?'✓ Doğru!':'Tekrar listende.'} ${x.w} → ${x.t}</strong></p><div lang="en">${x.en.replace(x.w,'<mark>'+x.w+'</mark>')}</div><small>${x.tr}</small><button class="go">Devam et →</button>`
+  f.innerHTML=`<p><strong>${ok?'✓ Doğru!':'✗ Yanlış. Tekrar listende.'} ${x.w} → ${x.t}</strong></p><div lang="en">${x.en.replace(x.w,'<mark>'+x.w+'</mark>')}</div><small>${x.tr}</small><button class="go">Devam et →</button>`
   f.querySelector('button').onclick=()=>{if(m&&!ok)words.push(...words.splice(words.indexOf(x),1));view(m);window.scrollTo(0,0)}
   f.scrollIntoView({block:'nearest'})
+  if(ok)celebrate(b)
  })
 }
 function save(){try{localStorage.yds1=JSON.stringify(state)}catch{persistent=false}}
