@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YDS • Kelime Atölyesi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f0;color:#163a35;font:16px system-ui,sans-serif}main{width:min(94%,680px);margin:auto;padding:20px 0 48px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:750;font-size:19px}b.logo{background:#164c40;color:#dcfa88;padding:7px;border-radius:10px;display:inline-block;transform:rotate(-5deg);margin-right:6px}small,summary{font-size:14px;color:#506963}nav{background:#e5ebe3;padding:4px;border-radius:15px;margin:22px 0}button,input{font:inherit;color:inherit;border:0;border-radius:12px;padding:12px;background:white}button,summary{cursor:pointer;font-weight:600}nav button{flex:1;background:none;font-size:14px;padding:10px 2px}nav .on{background:white;box-shadow:0 2px 5px #143b3020}article{background:white;border:1px solid #dee6dc;border-radius:24px;padding:clamp(15px,4vw,30px);box-shadow:0 8px 25px #143b3008}progress{appearance:none;width:100%;height:7px;margin:12px 0 20px;border:0}progress::-webkit-progress-bar{background:#edf0e9;border-radius:8px}progress::-webkit-progress-value{background:#218361;border-radius:8px}.hero{background:#e6f3e9;border-radius:17px;padding:20px;min-height:145px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}h1{font-size:clamp(30px,7vw,44px);letter-spacing:-1px;margin:4px 0 8px}.hero button{padding:7px 12px;font-size:14px}.pic{font-size:38px;letter-spacing:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{border:1.5px solid #dae3dc;display:flex;align-items:center;text-align:left;gap:10px;padding:13px;font-size:15px}.grid span{background:#eff3ed;border-radius:8px;padding:6px 10px}.grid .yes{background:#ddf6dd;border-color:#299664}.grid .no{background:#ffebe7;border-color:#cd5948}button:disabled{opacity:1;cursor:default}p{line-height:1.5}.go{background:#164c40;color:white;width:100%;margin-top:12px;padding:15px}input{width:100%;border:1px solid #dae3dc}details{padding:15px 2px;border-bottom:1px solid #dae3dc}summary{font-size:16px}footer{text-align:center;margin-top:18px}mark{background:#e7f5ae;color:inherit}#feedback{scroll-margin-bottom:18px} @media(max-width:510px){.grid{grid-template-columns:1fr;gap:7px}.grid button{padding:9px}header{font-size:16px}main{padding-top:12px}nav{margin:15px 0}.hero{padding:12px;min-height:125px}}
+</style>
+<main>
+<header><div><b class="logo">YDS</b> Kelime Atölyesi</div><small id="score"></small></header>
+<nav><button>Çalış</button><button>Tekrar</button><button>Kelime listesi</button></nav>
+<article id="box"></article>
+<footer><small id="status"></small></footer>
+</main>
+<script>
+const data=`Fiil
+mitigate|hafifletmek|☀️ ➜ 🌳 😌|Urban trees can mitigate the effects of extreme heat.|Şehirlerdeki ağaçlar aşırı sıcakların etkilerini hafifletebilir.
+enhance|geliştirmek|📷 ➜ ✨🏞️|Better lighting can enhance image quality.|Daha iyi aydınlatma görüntü kalitesini artırabilir.
+deteriorate|kötüleşmek|🏠 ➜ 🏚️|Road conditions deteriorate rapidly in winter.|Yol koşulları kışın hızla kötüleşir.
+prevent|önlemek|🛡️ 🦠|Simple measures can prevent infections.|Basit önlemler enfeksiyonları önleyebilir.
+reveal|ortaya çıkarmak|🔦 🗺️|Satellite images reveal changes in land use.|Uydu görüntüleri arazi kullanımındaki değişimleri ortaya çıkarır.
+assess|değerlendirmek|📋 ⚖️|Experts assess the risks before each trial.|Uzmanlar her denemeden önce riskleri değerlendirir.
+allocate|tahsis etmek|💰 ↗️ 🏫|Governments allocate funds to education.|Hükûmetler eğitime kaynak ayırır.
+undermine|zayıflatmak|⛏️ 🧱 📉|False claims undermine public trust.|Asılsız iddialar halkın güvenini zedeler.
+sustain|sürdürmek|🔋 🔄 💡|Few economies can sustain such rapid growth.|Çok az ekonomi böylesine hızlı bir büyümeyi sürdürebilir.
+imply|ima etmek|💬 👀|The findings imply a link between sleep and memory.|Bulgular uyku ile hafıza arasında bir bağlantı olduğuna işaret ediyor.
+obtain|elde etmek|🤲 📜|Researchers must obtain written consent.|Araştırmacılar yazılı onay almalıdır.
+hinder|engellemek|🚧 🏃|High costs hinder access to education.|Yüksek maliyetler eğitime erişimi zorlaştırır.
+emerge|belirmek|🌱 ↑|New challenges emerge as cities grow.|Şehirler büyüdükçe yeni zorluklar ortaya çıkar.
+exceed|aşmak|🌡️ ⬆️ 🔴|Temperatures may exceed forty degrees.|Sıcaklıklar kırk dereceyi aşabilir.
+retain|korumak|🧽 💧|Clay soils retain water well.|Killi topraklar suyu iyi tutar.
+distinguish|ayırt etmek|🍏 🔍 🍐|Infants can distinguish different sounds.|Bebekler farklı sesleri ayırt edebilir.
+adapt|uyum sağlamak|🦎 🟢|Species adapt to changing conditions.|Türler değişen koşullara uyum sağlar.
+decline|azalmak|📉|Birth rates tend to decline as incomes rise.|Gelirler arttıkça doğum oranları düşme eğilimi gösterir.
+attribute|bir nedene bağlamak|🌧️ ➜ 🌊|Experts attribute the floods to heavy rainfall.|Uzmanlar selleri şiddetli yağışlara bağlıyor.
+exacerbate|şiddetlendirmek|🔥 ➕ ⛽|Strong winds exacerbate the problem.|Kuvvetli rüzgârlar sorunu ağırlaştırır.
+İsim
+evidence|kanıt|🔍 👣|There is little evidence to support this theory.|Bu teoriyi destekleyen çok az kanıt var.
+shortage|kıtlık|🚰 💧 🏜️|A water shortage threatens local farms.|Su kıtlığı bölgedeki çiftlikleri tehdit ediyor.
+consequence|sonuç|🌲🪓 ➜ 💥|Soil erosion is a consequence of deforestation.|Toprak erozyonu ormansızlaşmanın bir sonucudur.
+incentive|teşvik|🏆 🏃|Tax cuts provide an incentive to invest.|Vergi indirimleri yatırım yapmayı teşvik eder.
+exposure|maruz kalma|☀️ 🧍|Prolonged exposure to sunlight can damage the skin.|Uzun süre güneş ışığına maruz kalmak cilde zarar verebilir.
+outbreak|salgın|🦠 ↗️ 🏘️|The outbreak spread beyond the city.|Salgın şehir dışına yayıldı.
+approach|yaklaşım|🧭 🛤️|This approach reduces waste.|Bu yaklaşım atıkları azaltır.
+demand|talep|🛒 🙋🙋|The demand for housing continues to rise.|Konut talebi artmaya devam ediyor.
+impact|etki|💧 〰️|Tourism has a major impact on local incomes.|Turizmin yerel gelirler üzerinde büyük etkisi vardır.
+constraint|kısıt|⛓️ 🔒|Time is the main constraint on the project.|Projedeki temel kısıt zamandır.
+Sıfat
+scarce|kıt|🏜️ 💧|Fresh water is scarce on the island.|Adada tatlı su kıttır.
+abundant|bol|🌾 🌾 🌾|Solar energy is abundant in this region.|Bu bölgede güneş enerjisi boldur.
+substantial|kayda değer|📊 ⬆️⬆️|The plan requires substantial investment.|Plan önemli miktarda yatırım gerektiriyor.
+inevitable|kaçınılmaz|⏳ ➜ ⌛|Some degree of change is inevitable.|Bir ölçüde değişim kaçınılmazdır.
+feasible|uygulanabilir|📐 ✅|The proposal is technically feasible.|Öneri teknik açıdan uygulanabilir.
+vulnerable|savunmasız|🐣 🦅|Young birds are vulnerable to predators.|Yavru kuşlar yırtıcılara karşı savunmasızdır.
+widespread|yaygın|🌍 📡|The practice is widespread in rural areas.|Bu uygulama kırsal bölgelerde yaygındır.
+reliable|güvenilir|🕰️ ✅|Reliable data are essential for planning.|Planlama için güvenilir veriler şarttır.
+adverse|olumsuz|🌩️ 🌾|Adverse weather delayed the harvest.|Olumsuz hava koşulları hasadı geciktirdi.
+crucial|çok önemli|🔑 🔐|Timing is crucial for success.|Başarı için zamanlama kritik önem taşır.
+Zarf
+gradually|kademeli olarak|🪜 ↗️|Temperatures gradually increased.|Sıcaklıklar kademeli olarak arttı.
+primarily|esas olarak|🥇 🎯|The economy depends primarily on agriculture.|Ekonomi esas olarak tarıma dayanır.
+rarely|nadiren|📅 1️⃣|These animals rarely leave the forest.|Bu hayvanlar nadiren ormandan çıkar.
+considerably|büyük ölçüde|📈 🚀|Costs have fallen considerably.|Maliyetler büyük ölçüde düştü.
+simultaneously|eş zamanlı olarak|⏰ 🤝 ⏰|Both experiments began simultaneously.|Her iki deney aynı anda başladı.
+previously|daha önce|⏪ 📅|The area was previously covered by ice.|Bölge daha önce buzla kaplıydı.
+merely|yalnızca|☝️|This is merely a temporary solution.|Bu yalnızca geçici bir çözüm.
+approximately|yaklaşık olarak|🎯 ≈|The journey takes approximately two hours.|Yolculuk yaklaşık iki saat sürer.
+deliberately|kasıtlı olarak|🧠 🎯|The author deliberately avoids technical terms.|Yazar teknik terimlerden bilinçli olarak kaçınıyor.
+eventually|sonunda|🛤️ 🏁|The team eventually found a solution.|Ekip sonunda bir çözüm buldu.`;
+const words=[],box=document.querySelector('article'),tabs=[...document.querySelectorAll('nav button')]
+let type,mode=0,state={},persistent=true
+for(const line of data.split('\n')){
+ if(!line.includes('|')){type=line;continue}
+ const [w,t,p,en,tr]=line.split('|')
+ words.push({w,t,p,en,tr,type})
+}
+try{state=JSON.parse(localStorage.yds1||'{}')}catch{persistent=false}
+function shuffle(a){
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[a[i],a[j]]=[a[j],a[i]]
+ }
+ return a
+}
+const missed=()=>words.filter(x=>state[x.w]===false)
+function stats(){
+ document.querySelector('#score').textContent=words.filter(x=>state[x.w]).length+' / '+words.length+' doğru'
+ tabs[1].textContent='Tekrar ('+missed().length+')'
+ document.querySelector('#status').textContent=persistent?'İlerlemen bu tarayıcıda saklanır.':'Bu tarayıcıda ilerleme kaydedilemiyor.'
+}
+function view(m){
+ mode=m
+ tabs.forEach((b,i)=>b.classList.toggle('on',i===m))
+ stats()
+ if(m===2){
+  box.innerHTML='<input type="search" placeholder="İngilizce veya Türkçe ara" aria-label="Kelime ara"><section></section>'
+  const input=box.querySelector('input')
+  input.oninput=()=>{
+   box.querySelector('section').innerHTML=words.filter(x=>x.w.includes(input.value.trim().toLowerCase())||x.t.includes(input.value.trim().toLocaleLowerCase('tr'))).map(x=>`<details><summary><strong>${x.w}</strong> · ${x.t}</summary><p>${x.p} · ${x.type}</p><p lang="en">${x.en}</p>${x.tr}</details>`).join('')||'<p>Kelime bulunamadı.</p>'
+  }
+  input.oninput()
+  return
+ }
+ const pool=m?missed():words.filter(x=>!(x.w in state))
+ if(!pool.length){
+  box.innerHTML=`<h2>${m?'Tekrar listen boş.':'Tüm kelimeleri çalıştın!'}</h2><p>${m?'Yanlış yanıtladığın kelimeler burada görünecek.':missed().length?'Şimdi yanlışlarını tekrar edebilirsin.':'Tebrikler, 50 kelimenin tamamını doğru yanıtladın.'}</p><button class="go">${m?'Çalışmaya dön':missed().length?'Yanlışları çalış':'Yeni tur başlat'}</button>`
+  box.querySelector('button').onclick=()=>{if(!m&&!missed().length){state={};save()}view(m?0:+!!missed().length)}
+  return
+ }
+ const x=pool[0],choices=shuffle([x,...shuffle(words.filter(y=>y.type===x.type&&x!==y)).slice(0,3)])
+ box.innerHTML=`<div class="row"><small>${m?'Tekrar':'Kelime '+(51-pool.length)+' / 50'}</small><small>${x.type}</small></div>
+ <progress aria-label="Çalışılan kelime" max="50" value="${m?words.filter(y=>state[y.w]).length:50-pool.length}"></progress>
+ <div class="hero"><h1 lang="en">${x.w}</h1><button>💡 Görsel ipucu</button></div>
+ <p><strong>Türkçe karşılığı hangisi?</strong></p>
+ <div class="grid">${choices.map((y,i)=>`<button><span>${'ABCD'[i]}</span>${y.t}</button>`).join('')}</div><div id="feedback" aria-live="polite"></div>`
+ const hint=box.querySelector('.hero button')
+ hint.onclick=()=>{hint.outerHTML='<div class="pic">'+x.p+'</div>'}
+ const buttons=[...box.querySelectorAll('.grid button')]
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  const ok=choices[i]===x
+  state[x.w]=ok
+  save();stats()
+  buttons.forEach(el=>el.disabled=true)
+  buttons[choices.indexOf(x)].className='yes'
+  if(!ok)b.className='no'
+  const f=box.querySelector('#feedback')
+  f.innerHTML=`<p><strong>${ok?'✓ Doğru!':'Tekrar listende.'} ${x.w} → ${x.t}</strong></p><div lang="en">${x.en.replace(x.w,'<mark>'+x.w+'</mark>')}</div><small>${x.tr}</small><button class="go">Devam et →</button>`
+  f.querySelector('button').onclick=()=>{if(m&&!ok)words.push(...words.splice(words.indexOf(x),1));view(m);window.scrollTo(0,0)}
+  f.scrollIntoView({block:'nearest'})
+ })
+}
+function save(){try{localStorage.yds1=JSON.stringify(state)}catch{persistent=false}}
+tabs.forEach((b,i)=>b.onclick=()=>view(i))
+view(0)
+</script>
+</html>
